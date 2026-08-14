@@ -1,0 +1,46 @@
+<div>
+
+  <h3>Cadastro de clientes</h3>
+  <p>Preencha o formulário para incluir um cliente.</p>
+
+  <form>
+
+    <div>
+      <label>Nome do cliente:</label>
+      <input type="text"/>
+    </div>
+
+    <div>
+      <label>Endereço de email:</label>
+      <input type="text"/>
+    </div>
+
+    <div>
+      <label>CPF:</label>
+      <input type="text"/>
+    </div>
+
+    <div>
+      <label>Selecione o plano:</label>
+
+      <select>
+
+        <option value="">Escolha uma opção</option>
+
+        @for(p of planos(); track p) {
+          <option value="{{ p.id }}">
+            {{ p.nome | uppercase }} - {{ p.descricao }} - {{ p.valorMensal | currency: 'R$ ' }}
+          </option>
+        }      
+
+      </select>
+      
+    </div>
+
+    <div>
+      <input type="submit" value="Realizar cadastro"/>
+    </div>
+
+  </form>
+
+</div>
